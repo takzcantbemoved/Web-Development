@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Keren</title>
+    <!-- Memuat Tailwind CSS, yaitu framework CSS yang memudahkan pembuatan tampilan dengan class siap pakai seperti bg-gray-900, p-4, dll.
+        <link href="https://fonts.googleapis.com/css2?family=Inter...">
+        
+        Mengimpor font "Inter" dari Google Fonts agar tampilan teks lebih modern.
+        📘 <link href="style.css" rel="stylesheet">
+        Menghubungkan halaman ini dengan file CSS tambahan (style.css) untuk kustomisasi gaya. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+        <!-- Kontainer utama kalkulator:
+            w-full max-w-sm → lebar penuh tapi maksimal kecil (agar proporsional di layar).
+            bg-gray-800 rounded-2xl shadow-2xl p-6 → memberi warna, sudut melengkung, dan efek bayangan.
+            space-y-4 → memberi jarak antar elemen di dalamnya.-->
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4">
+        
+        <!-- Menampilkan gambar status di bagian atas (normal, sukses, error).
+            id="statusImage" → digunakan oleh JavaScript untuk mengganti gambar secara dinamis.
+            Class Tailwind (rounded-lg, transition-all, shadow-inner) memberi efek halus dan bayangan dalam. -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Tempat menampilkan angka dan hasil perhitungan.
+            readonly → pengguna tidak bisa mengetik langsung, hanya diubah lewat tombol atau keyboard event.
+            text-right text-5xl font-mono → teks rata kanan, besar, dan menggunakan font monospasi (seperti kalkulator asli). -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Setiap tombol:
+            Memiliki atribut data-value → berisi nilai yang dikirim ke JavaScript saat tombol ditekan.
+            Class Tailwind digunakan untuk warna dan efek hover.
+            btn-calc → dipakai JavaScript untuk menyeleksi semua tombol.
+            
+            Contoh:
+            <button data-value="C" class="btn-calc bg-red-600 ...">C</button>
+            Tombol ini akan menghapus display (C = Clear).
+            
+            Penjelasan Singkat Tiap Kelompok Tombol
+            Baris pertama: Tombol fungsi (C, DEL, %, /).
+            Baris kedua–keempat: Angka dan operator (*, -, +).
+            Baris terakhir: Angka 0 (dua kolom), titik desimal (.), dan tombol hasil (=).
+            
+            Contoh:
+            <button data-value="0" class="btn-calc col-span-2 ...">0</button>
+            col-span-2 artinya tombol 0 menempati dua kolom agar lebih lebar. -->
+
+        <div class="grid grid-cols-4 gap-3">
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+        <!-- Menghubungkan halaman HTML dengan file JavaScript eksternal (js.js)
+             di situlah logika kalkulator (perhitungan, pergantian gambar, dan event tombol) dijalankan. -->
+    <script src="js.js"></script>
+</body>
+</html>
